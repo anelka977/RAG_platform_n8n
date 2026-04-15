@@ -1,0 +1,18 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# зависимости системы (иногда нужно для ML/HTTP)
+RUN apt-get update && apt-get install -y gcc
+
+# копируем requirements
+COPY requirements.txt .
+
+# ставим зависимости
+RUN pip install --no-cache-dir -r requirements.txt
+
+# копируем код
+COPY . .
+
+# запускаем FastAPI
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
